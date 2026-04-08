@@ -1,0 +1,277 @@
+{
+  "info": {
+    "_postman_id": "e01413f9-4473-476d-a425-019604d1d642",
+    "name": "NewTestAPI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "8863483"
+  },
+  "item": [
+    {
+      "name": "NewAPITestGetRequest",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let jsonData = pm.response.json();\r",
+              "\r",
+              "// 1. Status validation\r",
+              "pm.test(\"Status is 200\", () => {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "// 2. Check users exist\r",
+              "pm.test(\"Users exist\", () => {\r",
+              "    pm.expect(jsonData.data.length).to.be.above(0);\r",
+              "});\r",
+              "\r",
+              "// 3. Loop through users (VERY IMPORTANT)\r",
+              "jsonData.data.forEach(user => {\r",
+              "    pm.test(\"User has id\", () => {\r",
+              "        pm.expect(user).to.have.property(\"id\");\r",
+              "    });\r",
+              "});\r",
+              "\r",
+              "// 4. Email validation\r",
+              "jsonData.data.forEach(user => {\r",
+              "    pm.test(\"Email contains @\", () => {\r",
+              "        pm.expect(user.email).to.include(\"@\");\r",
+              "    });\r",
+              "});\r",
+              "\r",
+              "// 5. Business validation\r",
+              "pm.test(\"Page is 2\", () => {\r",
+              "    pm.expect(jsonData.page).to.eql(2);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "apikey"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "pub_c2db95619e0b5a1133e497fb2a462aa659eeb67bbebf9dd2c15df6f32dd95699",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://reqres.in/api/users?page=2",
+          "protocol": "https",
+          "host": [
+            "reqres",
+            "in"
+          ],
+          "path": [
+            "api",
+            "users"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "2"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "newAPITestPostRequest",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let jsonData = pm.response.json();\r",
+              "\r",
+              "// 1. Status check\r",
+              "pm.test(\"Status is 400\", () => {\r",
+              "    pm.response.to.have.status(400);\r",
+              "});\r",
+              "\r",
+              "// 2. Error exists\r",
+              "pm.test(\"Error present\", () => {\r",
+              "    pm.expect(jsonData.error).to.exist;\r",
+              "});\r",
+              "\r",
+              "// 3. Exact error validation\r",
+              "pm.test(\"Correct error message\", () => {\r",
+              "    pm.expect(jsonData.error).to.eql(\"Missing password\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "pub_c2db95619e0b5a1133e497fb2a462aa659eeb67bbebf9dd2c15df6f32dd95699",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"eve.holt@reqres.in\"\r\n  \r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://reqres.in/api/login",
+          "protocol": "https",
+          "host": [
+            "reqres",
+            "in"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "NewAPITestGetRequest2",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let jsonData = pm.response.json();\r",
+              "\r",
+              "// 1. Status check\r",
+              "pm.test(\"Status is 200\", () => {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "// 2. Validate user object\r",
+              "pm.test(\"User data exists\", () => {\r",
+              "    pm.expect(jsonData.data).to.be.an(\"object\");\r",
+              "});\r",
+              "\r",
+              "// 3. Validate email\r",
+              "pm.test(\"Email contains @\", () => {\r",
+              "    pm.expect(jsonData.data.email).to.include(\"@\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "pub_c2db95619e0b5a1133e497fb2a462aa659eeb67bbebf9dd2c15df6f32dd95699",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://reqres.in/api/users/2",
+          "protocol": "https",
+          "host": [
+            "reqres",
+            "in"
+          ],
+          "path": [
+            "api",
+            "users",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "NewTestAPIPatchRequest",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let jsonData = pm.response.json();\r",
+              "\r",
+              "// 1. Status check\r",
+              "pm.test(\"Status is 200\", () => {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "// 2. Validate name updated\r",
+              "pm.test(\"Name updated correctly\", () => {\r",
+              "    pm.expect(jsonData.name).to.eql(\"morpheus\");\r",
+              "});\r",
+              "\r",
+              "// 3. Validate job updated\r",
+              "pm.test(\"Job updated correctly\", () => {\r",
+              "    pm.expect(jsonData.job).to.eql(\"leader\");\r",
+              "});\r",
+              "\r",
+              "// 4. Validate updatedAt exists\r",
+              "pm.test(\"updatedAt exists\", () => {\r",
+              "    pm.expect(jsonData).to.have.property(\"updatedAt\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "pub_c2db95619e0b5a1133e497fb2a462aa659eeb67bbebf9dd2c15df6f32dd95699",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"morpheus\",\r\n  \"job\": \"leader\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://reqres.in/api/users/2",
+          "protocol": "https",
+          "host": [
+            "reqres",
+            "in"
+          ],
+          "path": [
+            "api",
+            "users",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
